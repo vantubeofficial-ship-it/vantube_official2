@@ -1,3 +1,9 @@
+
+button {
+    border-radius: calc(var(--vantube-border-r--) + var(--vantube-border-r--));
+}
+
+
 .post-maker-item {
    display: flex;
    flex-direction: column; 
@@ -11,6 +17,23 @@
  justify-content: space-around;
  margin-top: 1em;
 }
+
+.post-maker-item > .post-text-body > .post-text-body-code-items {
+ display: flex;
+ flex-direction: column;
+ justify-content: left;
+ align-items: center;
+ padding: 5px;
+ border: 2.5px solid rgb(54, 54, 54);
+ margin: 10px;
+ border-radius: 10px;
+}
+
+.post-text-body-code-items > .post-text-body-code-item {
+    width: 100%;
+    text-align: center;
+}
+
 
 .post-maker-item > .post-maker-head-panel {
     display: flex;
@@ -55,10 +78,9 @@
 }
 
 .post-maker-item  > .post-text-body > .post-text-body-code-items > code {
-    color: rgb(0, 0, 0);
-    font-weight: normal;
+    color: var(--vantube-txt-color--);
+    font-weight: bold;
     font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    margin-right: 1em ;
 }
 
 .post-maker-item  > .post-maker-footer-panel {
@@ -69,7 +91,7 @@
 }
 
 .post-maker-footer-panel > .post-maker-footer-panel-item > button {
-    border-radius: 1em;
+    border-radius: 15px;
 }
 
 @media (max-width: 1000px) {

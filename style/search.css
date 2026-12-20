@@ -43,19 +43,19 @@ input[type="radio"] {
 }
 
 .view-search-result > #search-list    {
-    display: flex;
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
+     display: grid;
+  /*  Автоподбор размера колонок */
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 0 16px;
 }
 
 .view-search-result > #search-list > .search-list-item   {
     border-style: solid;
     border-color: rgb(54, 54, 54); 
-    margin: 0.5em;
     border-radius: 10px;
-    padding: 1em;
-    height: 400px;
 }    
 
 .view-search-result > #search-list > .search-list-item > a  {
@@ -64,9 +64,20 @@ input[type="radio"] {
     display: flex;
     flex-direction: column;
     align-items: center;
-}    
+}
+
+.view-search-result > #search-list > .search-list-item > a > h4 {
+    text-align: center;
+} 
+
+.view-search-result > #search-list > .search-list-item > .search-list-item-description {
+    text-align: center;
+} 
 .view-search-result > #search-list > .search-list-item > a > img {
-    width: 15em;
+    width: 100%;
+    object-fit: cover;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
     height: 11em;
 }
 
