@@ -109,6 +109,16 @@
     <p>Не забывайте подписываться на наш официальный ТГ канал (ссылка на странице с контактами).</p>
     <p>Опробовать новый редактор можно перейдя по <a href="Создатель шаблонов постов.html">ссылке<a/> </p>
     <p></p>`, data: "22.10.2026"
+},
+{
+    id: 16, preview: "style/VanTube News Preview 10 (winter celebrate).png", headers: "VanTube готовится к рождеству и новому году, а вы готовы?", text: `
+    <p>
+    Зима наступила и зимние праздники тоже!. Поэтому мы изменили дизайн нашего официального сайта к новому году и рождеству. 
+    </p>
+    <p>НО изменения внешнего вида - это не единственное что сделала наша команда. Также был значительно обновлен редактор постов</p>
+    <p>В ближайшее время на VanTube также появится множество новых видео!</p>
+    <p>Желаем всем пользователям VanTube хороших праздников!</p>
+    <p></p>`, data: "21.12.2026"
 }
 ];
 
@@ -126,9 +136,6 @@ const VideoDatabase = [
     { id: "2", name: "Windows 8 в PowerPoint'е", src: "style/video_in_vantube/style/video №2.mp4", poster: "https://i.ytimg.com/vi/hmSQgVujhhA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDC8VSK1HJhJJafhNsBH8EXOSK3zQ", description: `Посмотреть полное видео с более хорошим качеством можно в <a href="https://t.me/VanTube_official/6">нашем TG</a>`, author: "Vanko Corporation" },
     { id: "3", name: "Трейлер релиза Shindows SG Visla! (3-летие шиндофандома)", src: "style/video_in_vantube/style/video №3.mp4", poster: "https://i.ytimg.com/vi/3kABfFOf2j8/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBGehqfSrmo8r-vVr4teNLjNEjlOA", description: `Посмотреть полное видео с более хорошим качеством можно в <a href="https://t.me/VanTube_official/303">нашем TG</a> или <a href="https://www.youtube.com/watch?v=3kABfFOf2j8"> Ютуб канале</a>`, author: "Vanko Corporation" },
     { id: "4", name: "ОТКУДА ОН ЗНАЕТ?! #vanko #memes #powerpoint #meme #мем", src: "style/video_in_vantube/style/video №4.mp4", poster: "https://i.ytimg.com/vi/HGWZ-UWUIf0/oar2.jpg?sqp=-oaymwEdCJUDENAFSFWQAgHyq4qpAwwIARUAAIhCcAHAAQY=&rs=AOn4CLDN6O_ADk6SQCX0lSnQA9ysn8qUdQ&usqp=CCk", description: `Посмотреть полное видео с более хорошим качеством можно в <a href="https://t.me/VanTube_official/275">нашем TG</a>`, author: "ГригорийПончик" },
-    { id: "5", name: "Windows в PowerPoint'е", src: "style/video_in_vantube/style/video №1.mp4", poster: "https://i.ytimg.com/vi/I5VcCqK6pPM/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLD2I1wynZtq9pTQjCZqIJN0_f_XzQ", description: `Посмотреть полное видео с более хорошим качеством можно в <a href="https://t.me/VanTube_official/2">нашем TG</a>`, author: "Vanko Corporation" },
-    { id: "6", name: "Windows 8 в PowerPoint'е", src: "style/video_in_vantube/style/video №2.mp4", poster: "https://i.ytimg.com/vi/hmSQgVujhhA/hqdefault.jpg?sqp=-oaymwEcCNACELwBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLDC8VSK1HJhJJafhNsBH8EXOSK3zQ", description: `Посмотреть полное видео с более хорошим качеством можно в <a href="https://t.me/VanTube_official/6">нашем TG</a>`, author: "Vanko Corporation" },
-    { id: "7", name: "Трейлер релиза Shindows SG Visla! (3-летие шиндофандома)", src: "style/video_in_vantube/style/video №3.mp4", poster: "https://i.ytimg.com/vi/3kABfFOf2j8/hqdefault.jpg?sqp=-oaymwEcCPYBEIoBSFXyq4qpAw4IARUAAIhCGAFwAcABBg==&rs=AOn4CLBGehqfSrmo8r-vVr4teNLjNEjlOA", description: `Посмотреть полное видео с более хорошим качеством можно в <p><a href="https://t.me/VanTube_official/303">нашем TG</a> или <a href="https://www.youtube.com/watch?v=3kABfFOf2j8"> Ютуб канале</a></p>`, author: "Vanko Corporation" },
 ];
 
 const VanPostTypes =
@@ -156,25 +163,85 @@ const VanPostSubmitTarget = () => {
     post_mkr_frm_input.forEach(input => {
         if (isVideoRadio.checked || isShortRadio.checked) {
             if (input.name === "Хэштеги") {
-                post_txt_code_items.innerHTML += `<code class="post-text-body-code-item" id="post-txt-code-item">**${input.name}**: 
+                post_txt_code_items.innerHTML += `<code class="post-text-body-code-item" id="post-txt-code-item">#️⃣ **${input.name}**: 
              > ${input.value} </code>`
             }
             if (input.name !== "Аудио" && input.name !== "Имя Профиля" && input.name !== "Описание Профиля" && input.name !== "TelegramId" && input.name !== "Хэштег Профиля" && input.name !== "Ссылки Профиля" && input.name !== "Хэштеги") {
-                post_txt_code_items.innerHTML += `<code class="post-text-body-code-item" id="post-txt-code-item">**${input.name}**: ${input.value} </code>`
+                let head_emoji
+                switch (input.name) {
+                    case "Название":
+                        head_emoji = `📃`
+                        break
+                    case "Автор":
+                        head_emoji = `👤`
+                        break
+                    case "Описание":
+                        head_emoji = `📝`
+                        break
+                    case "Возрастные ограничения":
+                        head_emoji = `🦄`
+                        break
+                    case "Тайм-коды":
+                        head_emoji = `⏱️`
+                        break
+                }
+                post_txt_code_items.innerHTML += `<code class="post-text-body-code-item" id="post-txt-code-item">${head_emoji} **${input.name}**: ${input.value} </code>`
             }
         }
         if (isMusVideoRadio.checked || isAudTrackRadio.checked) {
             if (input.name === "Хэштеги") {
-                post_txt_code_items.innerHTML += `<code class="post-text-body-code-item" id="post-txt-code-item">**${input.name}**: 
+                post_txt_code_items.innerHTML += `<code class="post-text-body-code-item" id="post-txt-code-item">#️⃣ **${input.name}**: 
           > ${input.value} </code>`
             }
             if (input.name !== "Имя Профиля" && input.name !== "Описание Профиля" && input.name !== "TelegramId" && input.name !== "Хэштег Профиля" && input.name !== "Ссылки Профиля" && input.name !== "Хэштеги") {
-                post_txt_code_items.innerHTML += `<code class="post-text-body-code-item" id="post-txt-code-item">**${input.name}**: ${input.value} </code>`
+                let head_emoji
+                switch (input.name) {
+                    case "Название":
+                        head_emoji = `📃`
+                        break
+                    case "Автор":
+                        head_emoji = `👤`
+                        break
+                    case "Описание":
+                        head_emoji = `📝`
+                        break
+                    case "Возрастные ограничения":
+                        head_emoji = `🦄`
+                        break
+                    case "Аудио":
+                        head_emoji = `🎵`
+                        break
+                    case "Тайм-коды":
+                        head_emoji = `⏱️`
+                        break
+                }
+                post_txt_code_items.innerHTML += `<code class="post-text-body-code-item" id="post-txt-code-item">${head_emoji || `~`} **${input.name}**: ${input.value} </code>`
             }
         }
         if (isProfileRadio.checked) {
             if ((input.name === "Имя Профиля" || input.name === "Описание Профиля" || input.name === "TelegramId" || input.name === "Хэштег Профиля" || input.name === "Ссылки Профиля")) {
-                post_txt_code_items.innerHTML += `<code class="post-text-body-code-item" id="post-txt-code-item">**${input.name}**: ${input.value} </code>`
+                let head_emoji
+                switch (input.name) {
+                    case "Имя профиля":
+                        head_emoji = `🇳🇦🇲🇪`
+                        break
+                    case "Автор":
+                        head_emoji = `👤`
+                        break
+                    case "Описание Профиля":
+                        head_emoji = `📝`
+                        break
+                    case "TelegramId":
+                        head_emoji = `🌀`
+                        break
+                    case "Хэштег Профиля":
+                        head_emoji = `#️⃣`
+                        break
+                    case "Ссылки Профиля":
+                        head_emoji = `🔗`
+                        break
+                }
+                post_txt_code_items.innerHTML += `<code class="post-text-body-code-item" id="post-txt-code-item">👤 **${input.name}**: ${input.value} </code>`
             }
         }
 
@@ -183,12 +250,12 @@ const VanPostSubmitTarget = () => {
     console.log("Пост создан!")
 }
 
-const copyVanPostTextCopy = () => { 
+const copyVanPostTextCopy = () => {
 
     const postTextItems = document.querySelectorAll('#post-txt-code-item')
     let copyWriteText
     postTextItems.forEach(item => {
-     copyWriteText += item.innerText
+        copyWriteText += item.innerText
     })
     navigator.clipboard.writeText(String(copyWriteText))
     copyWriteText = ""
@@ -197,33 +264,33 @@ const copyVanPostTextCopy = () => {
 // Функции для управления темой сайта
 
 const setTheme = (theme) => {
-    document.documentElement.setAttribute('data-theme',theme)
-    localStorage.setItem("vantube-theme",theme)
+    document.documentElement.setAttribute('data-theme', theme)
+    localStorage.setItem("vantube-theme", theme)
     document.getElementById('theme-toggle-emoji').innerHTML = `${theme === 'dark' ? '☀️' : '🌙'}`
 }
 
 const themeToggle = () => {
- const theme_toggle_button = document.getElementById("theme-toggle-button")
- theme_toggle_button.classList.add("clicked");
-        setTimeout(() => {
-            theme_toggle_button.classList.remove('clicked')
- }, 200)
- const currentTheme = document.documentElement.getAttribute("data-theme")
- const newTheme = currentTheme === "dark"? "light" : "dark"
- setTheme(newTheme)
- console.log("VanTube - тема сайта >>",newTheme)
-}   
+    const theme_toggle_button = document.getElementById("theme-toggle-button")
+    theme_toggle_button.classList.add("clicked");
+    setTimeout(() => {
+        theme_toggle_button.classList.remove('clicked')
+    }, 200)
+    const currentTheme = document.documentElement.getAttribute("data-theme")
+    const newTheme = currentTheme === "dark" ? "light" : "dark"
+    setTheme(newTheme)
+    console.log("VanTube - тема сайта >>", newTheme)
+}
 
 const initTheme = () => {
-  const currentTheme = localStorage.getItem("vantube-theme")
-  if(currentTheme) {
-    document.documentElement.setAttribute("data-theme", currentTheme)
-    setTheme(currentTheme)
-}
-  else {
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    setTheme(prefersDark === true ? "dark" : "light")
-  }
+    const currentTheme = localStorage.getItem("vantube-theme")
+    if (currentTheme) {
+        document.documentElement.setAttribute("data-theme", currentTheme)
+        setTheme(currentTheme)
+    }
+    else {
+        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        setTheme(prefersDark === true ? "dark" : "light")
+    }
 }
 
 const addToggleThemeButton = () => {
@@ -396,7 +463,7 @@ const searchVantubeContent = () => {
                             <a href="${page.url}">
                                 <img class="page-preview" src="style/VanTube News Preview.png" alt="">
                                 <h4>${page.name}</h4>
-                                <p class="search-list-item-description">${page.description}</p>
+                                <p class="search-list-item-description"><a href="${page.url}">${page.description}</a></p>
                                 
                             </a>
                         </div> 
